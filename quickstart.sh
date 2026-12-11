@@ -36,10 +36,11 @@ if [ -n "$RELEASE_DIR" ]; then
   done
 else
   for img in opsdesk-workforce opsdesk-workforce-scoring; do
-    if [ "$img" = opsdesk-workforce ]; then d=$APP_DIGEST; else d=$SCORING_DIGEST; fi
-    echo "Pulling $REG/$img:$VER ($ARCH, digest $d) ..."
-    docker pull --platform "linux/$ARCH" "$REG/$img@$d"   # Docker checks the content against the digest
-    docker tag "$REG/$img@$d" "$img:$VER"
+    # registry packages: the app image is published as opsdesk-workforce-app, the scoring image as opsdesk-workforce-scoring
+    if [ "$img" = opsdesk-workforce ]; then d=$APP_DIGEST; pkg=opsdesk-workforce-app; else d=$SCORING_DIGEST; pkg=$img; fi
+    echo "Pulling $REG/$pkg:$VER ($ARCH, digest $d) ..."
+    docker pull --platform "linux/$ARCH" "$REG/$pkg@$d"   # Docker checks the content against the digest
+    docker tag "$REG/$pkg@$d" "$img:$VER"
     echo "$img:$VER: digest OK"
   done
 fi

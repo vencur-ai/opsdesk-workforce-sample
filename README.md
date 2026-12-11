@@ -21,10 +21,10 @@ workspace.
 git clone https://github.com/vencur-ai/opsdesk-workforce-sample && cd opsdesk-workforce-sample && sh quickstart.sh
 ```
 
-Needs Docker, curl and about 250 MB of free disk. The script pulls the app image and the scoring image for your
-machine (amd64 or arm64, about 120 MB) from the GitHub container registry (no login needed), pinned to their
-digests, and runs the demo: the demo
-request scores 1.0 with its reference calls and 0 with no call.
+Needs Docker, curl and about 250 MB of free disk. The script pulls the app image
+(`ghcr.io/vencur-ai/opsdesk-workforce-app`) and the scoring image (`ghcr.io/vencur-ai/opsdesk-workforce-scoring`)
+for your machine (amd64 or arm64, about 120 MB) from the GitHub container registry (no login needed), pinned to
+their digests, and runs the demo: the demo request scores 1.0 with its reference calls and 0 with no call.
 
 ## Results on frontier models (German edition, earlier versions)
 
@@ -82,19 +82,17 @@ in `demo/` (`ow-6bd71e1633c3`); it is not one of the 5.
 
 ## Step by step (needs Docker)
 
-1. Download the two images for your machine from the release page and load them. On x86-64 (Intel/AMD):
+1. Pull the two images from the GitHub container registry (no login needed; Docker picks amd64 or arm64 for your
+   machine) and give them the short names the commands below use:
 
    ```bash
-   docker load -i opsdesk-workforce_3.13.7-sample-3137en_amd64.tar
-   docker load -i opsdesk-workforce-scoring_3.13.7-sample-3137en_amd64.tar
+   docker pull ghcr.io/vencur-ai/opsdesk-workforce-app:3.13.7-sample-3137en
+   docker tag ghcr.io/vencur-ai/opsdesk-workforce-app:3.13.7-sample-3137en opsdesk-workforce:3.13.7-sample-3137en
+   docker pull ghcr.io/vencur-ai/opsdesk-workforce-scoring:3.13.7-sample-3137en
+   docker tag ghcr.io/vencur-ai/opsdesk-workforce-scoring:3.13.7-sample-3137en opsdesk-workforce-scoring:3.13.7-sample-3137en
    ```
 
-   On Apple silicon or ARM servers:
-
-   ```bash
-   docker load -i opsdesk-workforce_3.13.7-sample-3137en_arm64.tar
-   docker load -i opsdesk-workforce-scoring_3.13.7-sample-3137en_arm64.tar
-   ```
+   `sh quickstart.sh` does the same, pinned to the image digests.
 
 2. See it work: `sh demo/run_demo.sh` runs the demo request's reference calls through the app and scores the record
    (1.0), then an empty run (0).
