@@ -1,7 +1,7 @@
 {
   "environment": "opsdesk-workforce",
-  "version": "3.13.1",
-  "image": "opsdesk-workforce:3.13.1-sample-313en",
+  "version": "3.13.7",
+  "image": "opsdesk-workforce:3.13.7-sample-3137en",
   "server": "python -m uvicorn opsdesk.workforce.openenv_server:app (port 8000)",
   "reset": "POST /reset {task_id}, header x-opsdesk-host-key = OPSDESK_HOST_KEY (harness only)",
   "action": "POST /step {action: {tool, args}}",
@@ -14,7 +14,7 @@
     },
     {
       "task_id": "ow-75022d7ffcf5",
-      "prompt": "See Mia Fuchs's email: the shifts listed there need more people now. Also, a few shifts were already open before (18 shifts, marked open on the rota) – please fill those too. Cheapest sensible option, please. Everything has to stay within the rules. Don't reshuffle more than you have to. At the end, send me the final status report (Reports → Status report) – every field has to match the finished rota. Make sure the people affected get a shift message. Lena Becker"
+      "prompt": "See Mia Fuchs's email: the shifts listed there need more people now. Also, one shift was already open before (marked open on the rota) – please fill that one too. Cheapest sensible option, please. Everything has to stay within the rules. Don't reshuffle more than you have to. At the end, send me the final status report (Reports → Status report) – every field has to match the finished rota. Make sure the people affected get a shift message. Lena Becker"
     },
     {
       "task_id": "ow-f6c5ea86c9fe",

@@ -12,7 +12,7 @@
   ],
   "family": "F04_demand_spike",
   "horizon_days": 14,
-  "instruction": "See Mia Fuchs's email: the shifts listed there need more people now. Also, a few shifts were already open before (18 shifts, marked open on the rota) – please fill those too. Cheapest sensible option, please. Everything has to stay within the rules. Don't reshuffle more than you have to. At the end, send me the final status report (Reports → Status report) – every field has to match the finished rota. Make sure the people affected get a shift message. Lena Becker",
+  "instruction": "See Mia Fuchs's email: the shifts listed there need more people now. Also, one shift was already open before (marked open on the rota) – please fill that one too. Cheapest sensible option, please. Everything has to stay within the rules. Don't reshuffle more than you have to. At the end, send me the final status report (Reports → Status report) – every field has to match the finished rota. Make sure the people affected get a shift message. Lena Becker",
   "jurisdiction": "de",
   "start_date": "2026-08-04",
   "surface": "workforce",

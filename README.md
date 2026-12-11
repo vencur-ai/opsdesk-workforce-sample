@@ -1,4 +1,4 @@
-# OpsDesk Workforce 3.13.1 – sample
+# OpsDesk Workforce 3.13.7 – sample
 
 A verified workforce-operations environment: the HR and staffing back office of a shift-based employer under
 German labour law. The agent works as the duty manager of the staff office. It plans and repairs the rota, answers swap and leave
@@ -13,14 +13,17 @@ The 5 requests in this sample have not been run on a model. The Expert tier is u
 flawed draft or must ask first, and it ends with a final status report whose every field must match the finished
 workspace.
 
+**Links:** [Pricing](https://getvencur.com/pricing/) · [How we verify](https://getvencur.com/verification/) · [Benchmark results](https://getvencur.com/benchmark/)
+
 ## Quick start (one command)
 
 ```bash
 git clone https://github.com/vencur-ai/opsdesk-workforce-sample && cd opsdesk-workforce-sample && sh quickstart.sh
 ```
 
-Needs Docker, curl and about 250 MB of free disk. The script downloads the app image and the scoring image for your
-machine (amd64 or arm64, about 120 MB) from the release, checks their SHA-256, loads them and runs the demo: the demo
+Needs Docker, curl and about 250 MB of free disk. The script pulls the app image and the scoring image for your
+machine (amd64 or arm64, about 120 MB) from the GitHub container registry (no login needed), pinned to their
+digests, and runs the demo: the demo
 request scores 1.0 with its reference calls and 0 with no call.
 
 ## Results on frontier models (German edition, earlier versions)
@@ -82,15 +85,15 @@ in `demo/` (`ow-6bd71e1633c3`); it is not one of the 5.
 1. Download the two images for your machine from the release page and load them. On x86-64 (Intel/AMD):
 
    ```bash
-   docker load -i opsdesk-workforce_3.13.1-sample-313en_amd64.tar
-   docker load -i opsdesk-workforce-scoring_3.13.1-sample-313en_amd64.tar
+   docker load -i opsdesk-workforce_3.13.7-sample-3137en_amd64.tar
+   docker load -i opsdesk-workforce-scoring_3.13.7-sample-3137en_amd64.tar
    ```
 
    On Apple silicon or ARM servers:
 
    ```bash
-   docker load -i opsdesk-workforce_3.13.1-sample-313en_arm64.tar
-   docker load -i opsdesk-workforce-scoring_3.13.1-sample-313en_arm64.tar
+   docker load -i opsdesk-workforce_3.13.7-sample-3137en_arm64.tar
+   docker load -i opsdesk-workforce-scoring_3.13.7-sample-3137en_arm64.tar
    ```
 
 2. See it work: `sh demo/run_demo.sh` runs the demo request's reference calls through the app and scores the record
@@ -100,7 +103,7 @@ in `demo/` (`ow-6bd71e1633c3`); it is not one of the 5.
    ```bash
    docker volume create opsdesk-run
    docker run -d --name opsdesk -p 127.0.0.1:8080:8080 -e OPSDESK_TASK=ow-1661190a696e \
-     -e OPSDESK_WORKSPACE_OUT=/workspace-out -v opsdesk-run:/workspace-out opsdesk-workforce:3.13.1-sample-313en
+     -e OPSDESK_WORKSPACE_OUT=/workspace-out -v opsdesk-run:/workspace-out opsdesk-workforce:3.13.7-sample-3137en
    ```
 
    The agent works on `http://127.0.0.1:8080`, either through the browser GUI at `/` or with the tools (`GET /api/tools`,
@@ -109,7 +112,7 @@ in `demo/` (`ow-6bd71e1633c3`); it is not one of the 5.
 
    ```bash
    docker stop opsdesk
-   docker run --rm -v opsdesk-run:/in:ro opsdesk-workforce-scoring:3.13.1-sample-313en sh -c "python -m opsdesk.workforce.score_workspace \
+   docker run --rm -v opsdesk-run:/in:ro opsdesk-workforce-scoring:3.13.7-sample-3137en sh -c "python -m opsdesk.workforce.score_workspace \
      --tasks /srv/data/tasks --workspace /in/workspace.json --task ow-1661190a696e --out /tmp/s > /dev/null; rc=\$?; \
      cat /tmp/s/result.json; exit \$rc"
    docker rm opsdesk && docker volume rm opsdesk-run
@@ -120,7 +123,7 @@ in `demo/` (`ow-6bd71e1633c3`); it is not one of the 5.
 
 ## Acceptance checks
 
-Each check runs inside the sealed scoring image and shows no solution: `docker run --rm opsdesk-workforce-scoring:3.13.1-sample-313en python -m opsdesk.workforce.acceptance --check <check>`.
+Each check runs inside the sealed scoring image and shows no solution: `docker run --rm opsdesk-workforce-scoring:3.13.7-sample-3137en python -m opsdesk.workforce.acceptance --check <check>`.
 
 | Check | `--check` |
 |---|---|

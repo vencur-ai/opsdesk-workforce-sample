@@ -1,19 +1,19 @@
-# Proof Report – OpsDesk Workforce – private set sample-313en
+# Proof Report – OpsDesk Workforce – private set sample-3137en
 
-Release 3.13.1 · 5 requests and one public demo request · deterministic verifier, no language-model judge.
+Release 3.13.7 · 5 requests and one public demo request · deterministic verifier, no language-model judge.
 
 ## Identity
 
 | | |
 |---|---|
-| Version | 3.13.1 |
-| Source tag | v3.13.1 |
-| Source commit | 4f4ee4e042c22ab78b2a44a38af42bb278ad4ec8 |
-| SHA-256 of the source at the tag (git archive, tar) | a062a4d32ab52c3316f3d7606e0b8763ff60911427e3a96b4f4eae96a01c8170 |
-| Image opsdesk-workforce-scoring:3.13.1-sample-313en (linux/amd64) | sha256:98826ca413e15ea1d2dad9536e5ca68e6772d806f59f9b06887edac4293468e9 |
-| Image opsdesk-workforce-scoring:3.13.1-sample-313en (linux/arm64) | sha256:512568e4c489488c499c3bb6e298ffe15ea0753161432a09d18c4437b5866a4c |
-| Image opsdesk-workforce:3.13.1-sample-313en (linux/amd64) | sha256:c4a9ef5d2b6abf645751b700ec71cf85c2bf717cc7fa2850dfd6616771a48446 |
-| Image opsdesk-workforce:3.13.1-sample-313en (linux/arm64) | sha256:881cba416bb5a3fca70a7e1de256041a233fec4cd10321cd69b232d76ebca6f1 |
+| Version | 3.13.7 |
+| Source tag | v3.13.7 |
+| Source commit | 92b56aeab5f55f76afa40a64c2366d6c072ee1e0 |
+| SHA-256 of the source at the tag (git archive, tar) | aa6d7690d78f4d3a664e7e61c650f494a536e5a63cb41bfbc4cdd073e8fbbb03 |
+| Image opsdesk-workforce-scoring:3.13.7-sample-3137en (linux/amd64) | sha256:0d23f2d58451a22272c3e310de0b5f12bc87ae3bd6e75f980abc8e9411437f55 |
+| Image opsdesk-workforce-scoring:3.13.7-sample-3137en (linux/arm64) | sha256:cef80c039a04077ad4049324b6767c3e2795433ae07b0f84571073054d507d9b |
+| Image opsdesk-workforce:3.13.7-sample-3137en (linux/amd64) | sha256:c5c6c3555e374870747a74b7ecbdc242f90910828679a70c4b5ac3dfd28ba560 |
+| Image opsdesk-workforce:3.13.7-sample-3137en (linux/arm64) | sha256:1ba1e5c4a307c2ba77fdbaf34ad1725c0074b5d96822c696f40672d4be25671d |
 
 The SHA-256 of every file of the package is in `SHA256SUMS`; `docker image inspect` shows each image's ID.
 
@@ -44,7 +44,7 @@ image (linux/arm64).
 | HTTP | plain HTTP → app container | reward 1.0, passed yes |
 | MCP | MCP bridge (stdio) → app container | reward 1.0, passed yes |
 | OpenEnv | OpenEnv server in the app image → scoring service (internal network) | reward 1.0, passed yes |
-| Harbor | Harbor task files with Docker Compose (app, main, verifier image from tests/; not the Harbor tool) | reward 1.0, passed yes |
+| Harbor | Harbor task files with Docker Compose (app, main, verifier image from tests/) | reward 1.0, passed yes |
 
 ## Also checked before delivery (not re-runnable from this package)
 
